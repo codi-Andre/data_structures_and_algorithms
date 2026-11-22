@@ -65,6 +65,7 @@ data_structures_and_algorithms/
 │   ├── linked_list/
 │   │   ├── linked_list_cycle_detection.odin
 │   │   ├── merge_two_sorted_linked_lists.odin
+│   │   ├── remove_nth_node_from_end_of_list.odin
 │   │   ├── reorder_linked_list.odin
 │   │   ├── reverse_linked_list.odin
 │   │   └── problems.md

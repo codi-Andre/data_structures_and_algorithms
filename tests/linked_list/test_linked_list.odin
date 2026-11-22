@@ -209,3 +209,45 @@ test_reorder_linked_list :: proc(t: ^testing.T) {
 	}
 	testing.expect_value(t, matches, len(values))
 }
+
+@(test)
+test_remove_nth_node_from_end_of_list :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	linked_list_arena: vm.Arena
+	allocator := vm.arena_allocator(&linked_list_arena)
+	list1 := linked_list.build_linked_list({1, 2, 3, 4}, allocator)
+	list2 := linked_list.build_linked_list({5}, allocator)
+	list3 := linked_list.build_linked_list({1, 2}, allocator)
+	defer vm.arena_destroy(&linked_list_arena)
+
+	matches, length := 0, 0
+	values := [dynamic; 3]int{1, 2, 4}
+	head := linked_list.remove_nth_node_from_end_of_list(list1[0], 2)
+	for head != nil {
+		if head.val == values[matches] {
+			matches += 1
+		}
+		head = head.next
+		length += 1
+	}
+	testing.expect_value(t, matches, len(values))
+	testing.expect_value(t, length, len(values))
+
+	head = linked_list.remove_nth_node_from_end_of_list(list2[0], 1)
+	testing.expect_value(t, head, nil)
+
+	clear(&values)
+	matches, length = 0, 0
+	values = {2}
+	head = linked_list.remove_nth_node_from_end_of_list(list3[0], 2)
+	for head != nil {
+		if head.val == values[matches] {
+			matches += 1
+		}
+		head = head.next
+		length += 1
+	}
+	testing.expect_value(t, matches, len(values))
+	testing.expect_value(t, length, len(values))
+}
