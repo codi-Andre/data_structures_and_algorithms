@@ -164,10 +164,10 @@ test_reorder_linked_list :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
 	lists_arena: vm.Arena
-	allocator := vm.arena_allocator(&lists_arena)
-	list1 := linked_list.build_linked_list({0, 1, 2, 3, 4, 5, 6}, allocator)
-	list2 := linked_list.build_linked_list({2, 4, 6, 8}, allocator)
-	list3 := linked_list.build_linked_list({2, 4, 6, 8, 10}, allocator)
+	arena_allocator := vm.arena_allocator(&lists_arena)
+	list1 := linked_list.build_linked_list({0, 1, 2, 3, 4, 5, 6}, arena_allocator)
+	list2 := linked_list.build_linked_list({2, 4, 6, 8}, arena_allocator)
+	list3 := linked_list.build_linked_list({2, 4, 6, 8, 10}, arena_allocator)
 	defer vm.arena_destroy(&lists_arena)
 
 	linked_list.reorder_list(list1[0])
@@ -215,10 +215,10 @@ test_remove_nth_node_from_end_of_list :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
 	linked_list_arena: vm.Arena
-	allocator := vm.arena_allocator(&linked_list_arena)
-	list1 := linked_list.build_linked_list({1, 2, 3, 4}, allocator)
-	list2 := linked_list.build_linked_list({5}, allocator)
-	list3 := linked_list.build_linked_list({1, 2}, allocator)
+	arena_allocator := vm.arena_allocator(&linked_list_arena)
+	list1 := linked_list.build_linked_list({1, 2, 3, 4}, arena_allocator)
+	list2 := linked_list.build_linked_list({5}, arena_allocator)
+	list3 := linked_list.build_linked_list({1, 2}, arena_allocator)
 	defer vm.arena_destroy(&linked_list_arena)
 
 	matches, length := 0, 0
