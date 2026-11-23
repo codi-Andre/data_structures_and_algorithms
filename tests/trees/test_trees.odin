@@ -36,3 +36,16 @@ test_construct_binary_tree_from_preorder_and_inorder_traversal :: proc(t: ^testi
 	testing.expect(t, root.right.right.left == nil, "Expect node4.left to be nil")
 	testing.expect(t, root.right.right.right == nil, "Expect node4.right to be nil")
 }
+
+@(test)
+test_maximum_depth_of_binary_tree :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	tree_arena: vm.Arena
+	arena_allocator := vm.arena_allocator(&tree_arena)
+	tree := trees.build_tree({1, 2, 3, 4}, {2, 1, 3, 4}, arena_allocator)
+	defer vm.arena_destroy(&tree_arena)
+
+	testing.expect_value(t, trees.maximum_depth_of_binary_tree(tree), 3)
+	testing.expect_value(t, trees.maximum_depth_of_binary_tree(nil), 0)
+}
