@@ -251,3 +251,40 @@ test_remove_nth_node_from_end_of_list :: proc(t: ^testing.T) {
 	testing.expect_value(t, matches, len(values))
 	testing.expect_value(t, length, len(values))
 }
+
+@(test)
+test_add_two_numbers :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	linked_list_arena: vm.Arena
+	arena_allocator := vm.arena_allocator(&linked_list_arena)
+	defer vm.arena_destroy(&linked_list_arena)
+
+	list1 := linked_list.build_linked_list({1, 2, 3}, arena_allocator)
+	list2 := linked_list.build_linked_list({4, 5, 6}, arena_allocator)
+	list3 := linked_list.build_linked_list({9}, arena_allocator)
+	list4 := linked_list.build_linked_list({9}, arena_allocator)
+
+	matches := 0
+	values := [dynamic; 3]int{5, 7, 9}
+	head := linked_list.add_two_numbers(list1[0], list2[0], arena_allocator)
+	for head != nil {
+		if head.val == values[matches] {
+			matches += 1
+		}
+		head = head.next
+	}
+	testing.expect_value(t, matches, len(values))
+
+	clear(&values)
+	matches = 0
+	values = {8, 1}
+	head = linked_list.add_two_numbers(list3[0], list4[0], arena_allocator)
+	for head != nil {
+		if head.val == values[matches] {
+			matches += 1
+		}
+		head = head.next
+	}
+	testing.expect_value(t, matches, len(values))
+}
