@@ -1,6 +1,7 @@
 package linked_list
 
-import "core:log"
+// Time complexity: O(n) | Space complexity: O(n)
+
 build_linked_list :: proc(
 	values: []$T,
 	allocator := context.allocator,
@@ -16,6 +17,5 @@ build_linked_list :: proc(
 		dummy = node
 		list[i] = node
 	}
-
 	return list
 }
