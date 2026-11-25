@@ -288,3 +288,11 @@ test_add_two_numbers :: proc(t: ^testing.T) {
 	}
 	testing.expect_value(t, matches, len(values))
 }
+
+@(test)
+test_find_the_duplicate_number :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	testing.expect_value(t, linked_list.find_the_duplicate_number({1, 2, 3, 2, 2}), 2)
+	testing.expect_value(t, linked_list.find_the_duplicate_number({1, 2, 3, 4, 4}), 4)
+}
