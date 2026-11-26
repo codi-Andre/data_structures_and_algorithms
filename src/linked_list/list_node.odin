@@ -1,6 +1,8 @@
 package linked_list
 
-List_Node :: struct($T: typeid) {
-	val:  T,
-	next: ^List_Node(T),
+List_Node :: struct {
+	val:    int,
+	next:   ^List_Node,
+	prev:   ^List_Node,
+	random: ^List_Node,
 }

@@ -8,8 +8,8 @@ import "core:time"
 
 @(test)
 test_list_node :: proc(t: ^testing.T) {
-	list: [4]linked_list.List_Node(int)
-	dummy: ^linked_list.List_Node(int)
+	list: [4]linked_list.List_Node
+	dummy: ^linked_list.List_Node
 
 	for &node, i in list {
 		node.val = i
@@ -85,16 +85,16 @@ test_reverse_linked_list :: proc(t: ^testing.T) {
 test_merge_two_sorted_linked_lists :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
-	nodes := [dynamic; 6]linked_list.List_Node(int) {
-		{1, nil},
-		{1, nil},
-		{2, nil},
-		{3, nil},
-		{4, nil},
-		{5, nil},
+	nodes := [dynamic; 6]linked_list.List_Node {
+		{val = 1, next = nil},
+		{val = 1, next = nil},
+		{val = 2, next = nil},
+		{val = 3, next = nil},
+		{val = 4, next = nil},
+		{val = 5, next = nil},
 	}
-	list1: ^linked_list.List_Node(int)
-	list2: ^linked_list.List_Node(int)
+	list1: ^linked_list.List_Node
+	list2: ^linked_list.List_Node
 
 	#reverse for &node, i in nodes {
 		if i % 2 == 0 {
@@ -117,7 +117,7 @@ test_merge_two_sorted_linked_lists :: proc(t: ^testing.T) {
 	testing.expect_value(t, matches, len(nodes))
 
 	clear(&nodes)
-	nodes = {{1, nil}, {2, nil}}
+	nodes = {{val = 1, next = nil}, {val = 2, next = nil}}
 	list1 = nil
 	list2 = &nodes[0]
 	list2.next = &nodes[1]

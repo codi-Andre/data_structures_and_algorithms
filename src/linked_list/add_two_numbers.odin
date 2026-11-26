@@ -3,18 +3,18 @@ package linked_list
 // Time complexity: O(max(m + n)) | Space complexity: O(max(m + n))
 
 add_two_numbers :: proc(
-	l1, l2: ^List_Node($T),
+	l1, l2: ^List_Node,
 	allocator := context.allocator,
 	loc := #caller_location,
-) -> ^List_Node(T) {
+) -> ^List_Node {
 	l1, l2 := l1, l2
-	head := List_Node(T){}
+	head := List_Node{}
 	curr := &head
 	carry := 0
 
 	for l1 != nil || l2 != nil || carry != 0 {
 		v1, v2 := 0, 0
-		curr.next = new(List_Node(T), allocator, loc)
+		curr.next = new(List_Node, allocator, loc)
 
 		if l1 != nil {
 			v1 = l1.val

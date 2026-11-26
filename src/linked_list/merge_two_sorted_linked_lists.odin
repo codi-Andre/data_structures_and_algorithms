@@ -2,9 +2,9 @@ package linked_list
 
 // Time complexity: O(m + n) | Space complexity: O(1)
 
-merge_two_sorted_linked_lists :: proc(list1, list2: ^List_Node(int)) -> ^List_Node(int) {
+merge_two_sorted_linked_lists :: proc(list1, list2: ^List_Node) -> ^List_Node {
 	list1, list2 := list1, list2
-	head := &List_Node(int){}
+	head := &List_Node{}
 	node := head
 
 	for list1 != nil && list2 != nil {

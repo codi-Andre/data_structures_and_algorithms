@@ -2,9 +2,9 @@ package linked_list
 
 // Time complexity: O(n) | Space complexity: O(1)
 
-reorder_list :: proc(head: ^List_Node($T)) {
+reorder_list :: proc(head: ^List_Node) {
 	slow, fast := head, head
-	first, second: ^List_Node(T)
+	first, second: ^List_Node
 
 	for fast != nil && fast.next != nil {
 		slow = slow.next
