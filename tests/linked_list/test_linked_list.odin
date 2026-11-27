@@ -296,3 +296,66 @@ test_find_the_duplicate_number :: proc(t: ^testing.T) {
 	testing.expect_value(t, linked_list.find_the_duplicate_number({1, 2, 3, 2, 2}), 2)
 	testing.expect_value(t, linked_list.find_the_duplicate_number({1, 2, 3, 4, 4}), 4)
 }
+
+@(test)
+test_copy_linked_list_with_random_pointer :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	linked_list_arena: vm.Arena
+	arena_allocator := vm.arena_allocator(&linked_list_arena)
+	defer vm.arena_destroy(&linked_list_arena)
+
+	list1 := linked_list.build_linked_list({3, 7, 4, 5}, arena_allocator)
+	list2 := linked_list.build_linked_list({1, 2, 3}, arena_allocator)
+
+	list1[1].random = list1[3]
+	list1[2].random = list1[0]
+	list1[3].random = list1[1]
+
+	list2[1].random = list2[2]
+	list2[2].random = list2[2]
+
+	equal_vals, equal_randoms, length := 0, 0, 0
+	head := linked_list.copy_linked_list_with_random_pointer(list1[0], arena_allocator)
+	for head != nil {
+		if head.val == list1[length].val {
+			equal_vals += 1
+		}
+
+		if head.random != nil &&
+		   list1[length].random != nil &&
+		   head.random.val == list1[length].random.val &&
+		   head.random != list1[length].random {
+			equal_randoms += 1
+		}
+
+		if head.random == nil && list1[length].random == nil do equal_randoms += 1
+		head = head.next
+		length += 1
+	}
+	testing.expect_value(t, equal_vals, len(list1))
+	testing.expect_value(t, equal_randoms, len(list1))
+	testing.expect_value(t, length, len(list1))
+
+	equal_vals, equal_randoms, length = 0, 0, 0
+	head = linked_list.copy_linked_list_with_random_pointer(list2[0], arena_allocator)
+	for head != nil {
+		if head.val == list2[length].val {
+			equal_vals += 1
+		}
+
+		if head.random != nil &&
+		   list2[length].random != nil &&
+		   head.random.val == list2[length].random.val &&
+		   head.random != list2[length].random {
+			equal_randoms += 1
+		}
+
+		if head.random == nil && list2[length].random == nil do equal_randoms += 1
+		head = head.next
+		length += 1
+	}
+	testing.expect_value(t, equal_vals, len(list2))
+	testing.expect_value(t, equal_randoms, len(list2))
+	testing.expect_value(t, length, len(list2))
+}
