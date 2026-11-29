@@ -359,3 +359,24 @@ test_copy_linked_list_with_random_pointer :: proc(t: ^testing.T) {
 	testing.expect_value(t, equal_randoms, len(list2))
 	testing.expect_value(t, length, len(list2))
 }
+
+@(test)
+test_lru_cache :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	linked_list_arena: vm.Arena
+	arena_allocator := vm.arena_allocator(&linked_list_arena)
+	defer vm.arena_destroy(&linked_list_arena)
+
+	lru_cache: linked_list.LRU_Cache
+	linked_list.lru_cache_init(&lru_cache, 2, arena_allocator)
+	linked_list.lru_cache_put(&lru_cache, 1, 10, arena_allocator)
+
+	testing.expect_value(t, linked_list.lru_cache_get(&lru_cache, 1), 10)
+
+	linked_list.lru_cache_put(&lru_cache, 2, 20, arena_allocator)
+	linked_list.lru_cache_put(&lru_cache, 3, 30, arena_allocator)
+
+	testing.expect_value(t, linked_list.lru_cache_get(&lru_cache, 2), 20)
+	testing.expect_value(t, linked_list.lru_cache_get(&lru_cache, 1), -1)
+}

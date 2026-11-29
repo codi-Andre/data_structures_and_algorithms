@@ -67,6 +67,7 @@ data_structures_and_algorithms/
 │   │   ├── copy_linked_list_with_random_pointer.odin
 │   │   ├── find_the_duplicate_number.odin
 │   │   ├── linked_list_cycle_detection.odin
+│   │   ├── lru_cache.odin
 │   │   ├── merge_two_sorted_linked_lists.odin
 │   │   ├── remove_nth_node_from_end_of_list.odin
 │   │   ├── reorder_linked_list.odin
