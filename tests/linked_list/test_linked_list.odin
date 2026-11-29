@@ -380,3 +380,40 @@ test_lru_cache :: proc(t: ^testing.T) {
 	testing.expect_value(t, linked_list.lru_cache_get(&lru_cache, 2), 20)
 	testing.expect_value(t, linked_list.lru_cache_get(&lru_cache, 1), -1)
 }
+
+@(test)
+test_merge_k_sorted_linked_lists :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	linked_list_arena: vm.Arena
+	arena_allocator := vm.arena_allocator(&linked_list_arena)
+	defer vm.arena_destroy(&linked_list_arena)
+
+	list1, list2, list3 :=
+		linked_list.build_linked_list({1, 2, 4}, arena_allocator),
+		linked_list.build_linked_list({1, 3, 5}, arena_allocator),
+		linked_list.build_linked_list({3, 6}, arena_allocator)
+
+	matches, length := 0, 0
+	values := [?]int{1, 1, 2, 3, 3, 4, 5, 6}
+	head := linked_list.merge_k_sorted_linked_lists({list1[0], list2[0], list3[0]})
+	for head != nil {
+		if head.val == values[length] do matches += 1
+		length += 1
+		head = head.next
+	}
+
+	testing.expect_value(t, matches, len(values))
+	testing.expect_value(t, length, len(values))
+
+	testing.expect(
+		t,
+		linked_list.merge_k_sorted_linked_lists({}) == nil,
+		"Expect a empty slice to return nil",
+	)
+	testing.expect(
+		t,
+		linked_list.merge_k_sorted_linked_lists({nil}) == nil,
+		"Expect a nil pointer to return nil",
+	)
+}

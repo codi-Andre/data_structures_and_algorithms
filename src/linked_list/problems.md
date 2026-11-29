@@ -374,3 +374,47 @@ Constraints:
 Recommended Time & Space Complexity:
 
 You should aim for a solution with `O(1)` time for each `put()` and `get()` function call and an overall space of `O(n)`, where `n` is the capacity of the `LRU` cache.
+
+
+
+## Merge K Sorted Linked Lists (hard)
+
+You are given an array of `k` linked lists `lists`, where each list is sorted in ascending order.
+
+Return the sorted linked list that is the result of merging all of the individual linked lists.
+
+Example 1:
+
+```
+Input: lists = [[1,2,4],[1,3,5],[3,6]]
+
+Output: [1,1,2,3,3,4,5,6]
+```
+
+Example 2:
+
+```
+Input: lists = []
+
+Output: []
+```
+
+Example 3:
+
+```
+Input: lists = [[]]
+
+Output: []
+```
+
+Constraints:
+
+- `0 <= lists.length <= 10000`
+- `0 <= lists[i].length <= 500`
+- `-10000 <= lists[i][j] <= 10000`
+- `lists[i]` is sorted in ascending order.
+- The sum of `lists[i].length` will not exceed 10000.
+
+Recommended Time & Space Complexity:
+
+You should aim for a solution with `O(k + n log k)` time and `O(k)` auxiliary space, where `k` is the total number of lists and `n` is the total number of nodes across all lists. The `O(k)` term accounts for visiting all input list heads, including empty lists. The hints below use iterative divide and conquer with arrays of merged list heads.
