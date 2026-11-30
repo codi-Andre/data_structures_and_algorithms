@@ -417,3 +417,38 @@ test_merge_k_sorted_linked_lists :: proc(t: ^testing.T) {
 		"Expect a nil pointer to return nil",
 	)
 }
+
+@(test)
+test_reverse_nodes_in_k_group :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	linked_list_arena: vm.Arena
+	arena_allocator := vm.arena_allocator(&linked_list_arena)
+	defer vm.arena_destroy(&linked_list_arena)
+
+	list1 := linked_list.build_linked_list({1, 2, 3, 4, 5, 6}, arena_allocator)
+	list2 := linked_list.build_linked_list({1, 2, 3, 4, 5}, arena_allocator)
+
+	matches, length := 0, 0
+	values := [dynamic; 6]int{3, 2, 1, 6, 5, 4}
+	head := linked_list.reverse_nodes_in_k_group(list1[0], 3)
+	for head != nil {
+		if head.val == values[length] do matches += 1
+		length += 1
+		head = head.next
+	}
+	testing.expect_value(t, matches, len(values))
+	testing.expect_value(t, length, len(values))
+
+	clear(&values)
+	matches, length = 0, 0
+	values = {3, 2, 1, 4, 5}
+	head = linked_list.reverse_nodes_in_k_group(list2[0], 3)
+	for head != nil {
+		if head.val == values[length] do matches += 1
+		length += 1
+		head = head.next
+	}
+	testing.expect_value(t, matches, len(values))
+	testing.expect_value(t, length, len(values))
+}

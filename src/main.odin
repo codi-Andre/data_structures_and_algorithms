@@ -27,8 +27,12 @@ main :: proc() {
 	set2: bit_set['a' ..= 'z']
 	set2 += {'a'}
 
+	a, b := 1, 2
+	a, b = b, a
+
 	fmt.println("Hello world!")
 	fmt.printfln("%v", ints)
 	fmt.printfln("%d", val)
 	fmt.println(set == set2)
+	fmt.println(a, b)
 }

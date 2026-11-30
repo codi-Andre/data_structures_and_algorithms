@@ -73,6 +73,7 @@ data_structures_and_algorithms/
 │   │   ├── remove_nth_node_from_end_of_list.odin
 │   │   ├── reorder_linked_list.odin
 │   │   ├── reverse_linked_list.odin
+│   │   ├── reverse_nodes_in_k_group.odin
 │   │   └── problems.md
 │   │
 │   └── trees/

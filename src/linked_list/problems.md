@@ -418,3 +418,49 @@ Constraints:
 Recommended Time & Space Complexity:
 
 You should aim for a solution with `O(k + n log k)` time and `O(k)` auxiliary space, where `k` is the total number of lists and `n` is the total number of nodes across all lists. The `O(k)` term accounts for visiting all input list heads, including empty lists. The hints below use iterative divide and conquer with arrays of merged list heads.
+
+
+
+## Reverse Nodes in K-Group (hard)
+
+You are given the head of a singly linked list `head` and a positive integer `k`.
+
+You must reverse the first `k` nodes in the linked list, and then reverse the next `k` nodes, and so on. If there are fewer than `k` nodes left, leave the nodes as they are.
+
+Return the modified list after reversing the nodes in each group of `k`.
+
+You are only allowed to modify the nodes' `next` pointers, not the values of the nodes.
+
+Example 1:
+
+1 -> 2 -> 3 -> 4 -> 5 -> 6
+
+3 -> 2 -> 1 -> 6 -> 5 -> 4
+
+```
+Input: head = [1,2,3,4,5,6], k = 3
+
+Output: [3,2,1,6,5,4]
+```
+
+Example 2:
+
+1 -> 2 -> 3 -> 4 -> 5
+
+3 -> 2 -> 1 -> 4 -> 5
+
+```
+Input: head = [1,2,3,4,5], k = 3
+
+Output: [3,2,1,4,5]
+```
+
+Constraints:
+
+- The length of the linked list is `n`.
+- `1 <= k <= n <= 5000`
+- `0 <= Node.val <= 100`
+
+Recommended Time & Space Complexity:
+
+You should aim for a solution with `O(n)` time and `O(1)` space, where `n` is the length of the given list.
