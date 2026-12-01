@@ -7,6 +7,36 @@ import "core:testing"
 import "core:time"
 
 @(test)
+test_same_binary_tree :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+	tree1 := trees.Tree_Node {
+		val   = 1,
+		left  = &trees.Tree_Node{val = 2},
+		right = &trees.Tree_Node{val = 3},
+	}
+	tree2 := trees.Tree_Node {
+		val   = 1,
+		left  = &trees.Tree_Node{val = 2},
+		right = &trees.Tree_Node{val = 3},
+	}
+	testing.expect_value(t, trees.is_same_tree(&tree1, &tree2), true)
+
+	tree2.left, tree2.right = tree2.right, tree2.left
+	testing.expect_value(t, trees.is_same_tree(&tree1, &tree2), false)
+
+	tree1 = {
+		val  = 4,
+		left = &trees.Tree_Node{val = 7},
+	}
+	tree2 = {
+		val   = 4,
+		right = &trees.Tree_Node{val = 7},
+	}
+	testing.expect_value(t, trees.is_same_tree(&tree1, &tree2), false)
+}
+
+
+@(test)
 test_construct_binary_tree_from_preorder_and_inorder_traversal :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
