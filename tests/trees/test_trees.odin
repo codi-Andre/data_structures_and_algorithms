@@ -67,6 +67,27 @@ test_same_binary_tree :: proc(t: ^testing.T) {
 }
 
 @(test)
+test_invert_binary_tree :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	defer free_all(context.temp_allocator)
+	tree1 := trees.build_tree({1, 2, 4, 5, 3, 6, 7}, {4, 2, 5, 1, 6, 3, 7}, context.temp_allocator)
+	expected_tree1 := trees.build_tree(
+		{1, 3, 7, 6, 2, 5, 4},
+		{7, 3, 6, 1, 5, 2, 4},
+		context.temp_allocator,
+	)
+	tree2 := trees.build_tree({3, 2, 1}, {2, 3, 1}, context.temp_allocator)
+	expected_tree2 := trees.build_tree({3, 1, 2}, {1, 3, 2}, context.temp_allocator)
+
+	trees.invert_binary_tree(tree1)
+	testing.expect(t, trees.is_same_tree(tree1, expected_tree1), "Expect tree1 to be inverted")
+
+	trees.invert_binary_tree(tree2)
+	testing.expect(t, trees.is_same_tree(tree2, expected_tree2), "Expect tree2 to be inverted")
+}
+
+@(test)
 test_maximum_depth_of_binary_tree :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
