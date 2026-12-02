@@ -9,23 +9,23 @@ build_tree :: proc(
 ) -> ^Tree_Node {
 	stack := make([dynamic]^Tree_Node, 0, len(preorder), allocator, loc)
 	root := new(Tree_Node, allocator, loc)
-	root^.val = preorder[0]
+	root.val = preorder[0]
 	append(&stack, root)
 
 	i, j := 1, 0
 	for i < len(preorder) {
 		curr := new(Tree_Node, allocator, loc)
-		curr^.val = preorder[i]
+		curr.val = preorder[i]
 		parent := stack[len(stack) - 1]
 
-		if parent^.val != inorder[j] {
-			parent^.left = curr
+		if parent.val != inorder[j] {
+			parent.left = curr
 		} else {
 			for len(stack) > 0 && stack[len(stack) - 1].val == inorder[j] {
 				parent = pop(&stack)
 				j += 1
 			}
-			parent^.right = curr
+			parent.right = curr
 		}
 		append(&stack, curr)
 		i += 1

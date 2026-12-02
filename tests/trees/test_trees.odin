@@ -2,7 +2,6 @@ package test_trees
 
 import "../../src/trees"
 import "core:log"
-import vm "core:mem/virtual"
 import "core:testing"
 import "core:time"
 
@@ -10,11 +9,8 @@ import "core:time"
 test_construct_binary_tree_from_preorder_and_inorder_traversal :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
-	tree_arena: vm.Arena
-	arena_allocator := vm.arena_allocator(&tree_arena)
-	defer vm.arena_destroy(&tree_arena)
-
-	root := trees.build_tree({1, 2, 3, 4}, {2, 1, 3, 4}, arena_allocator)
+	defer free_all(context.temp_allocator)
+	root := trees.build_tree({1, 2, 3, 4}, {2, 1, 3, 4}, context.temp_allocator)
 
 	testing.expect(t, root != nil, "Expect root to not be nil")
 	testing.expect_value(t, root.val, 1)
@@ -91,10 +87,8 @@ test_invert_binary_tree :: proc(t: ^testing.T) {
 test_maximum_depth_of_binary_tree :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
-	tree_arena: vm.Arena
-	arena_allocator := vm.arena_allocator(&tree_arena)
-	tree := trees.build_tree({1, 2, 3, 4}, {2, 1, 3, 4}, arena_allocator)
-	defer vm.arena_destroy(&tree_arena)
+	defer free_all(context.temp_allocator)
+	tree := trees.build_tree({1, 2, 3, 4}, {2, 1, 3, 4}, context.temp_allocator)
 
 	testing.expect_value(t, trees.maximum_depth_of_binary_tree(tree), 3)
 	testing.expect_value(t, trees.maximum_depth_of_binary_tree(nil), 0)

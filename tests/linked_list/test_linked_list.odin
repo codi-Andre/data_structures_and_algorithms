@@ -2,7 +2,6 @@ package test_linked_list
 
 import "../../src/linked_list"
 import "core:log"
-import vm "core:mem/virtual"
 import "core:testing"
 import "core:time"
 
@@ -163,12 +162,10 @@ test_linked_list_cycle_detection :: proc(t: ^testing.T) {
 test_reorder_linked_list :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
-	lists_arena: vm.Arena
-	arena_allocator := vm.arena_allocator(&lists_arena)
-	list1 := linked_list.build_linked_list({0, 1, 2, 3, 4, 5, 6}, arena_allocator)
-	list2 := linked_list.build_linked_list({2, 4, 6, 8}, arena_allocator)
-	list3 := linked_list.build_linked_list({2, 4, 6, 8, 10}, arena_allocator)
-	defer vm.arena_destroy(&lists_arena)
+	defer free_all(context.temp_allocator)
+	list1 := linked_list.build_linked_list({0, 1, 2, 3, 4, 5, 6}, context.temp_allocator)
+	list2 := linked_list.build_linked_list({2, 4, 6, 8}, context.temp_allocator)
+	list3 := linked_list.build_linked_list({2, 4, 6, 8, 10}, context.temp_allocator)
 
 	linked_list.reorder_list(list1[0])
 	linked_list.reorder_list(list2[0])
@@ -214,12 +211,10 @@ test_reorder_linked_list :: proc(t: ^testing.T) {
 test_remove_nth_node_from_end_of_list :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
-	linked_list_arena: vm.Arena
-	arena_allocator := vm.arena_allocator(&linked_list_arena)
-	list1 := linked_list.build_linked_list({1, 2, 3, 4}, arena_allocator)
-	list2 := linked_list.build_linked_list({5}, arena_allocator)
-	list3 := linked_list.build_linked_list({1, 2}, arena_allocator)
-	defer vm.arena_destroy(&linked_list_arena)
+	defer free_all(context.temp_allocator)
+	list1 := linked_list.build_linked_list({1, 2, 3, 4}, context.temp_allocator)
+	list2 := linked_list.build_linked_list({5}, context.temp_allocator)
+	list3 := linked_list.build_linked_list({1, 2}, context.temp_allocator)
 
 	matches, length := 0, 0
 	values := [dynamic; 3]int{1, 2, 4}
@@ -256,18 +251,15 @@ test_remove_nth_node_from_end_of_list :: proc(t: ^testing.T) {
 test_add_two_numbers :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
-	linked_list_arena: vm.Arena
-	arena_allocator := vm.arena_allocator(&linked_list_arena)
-	defer vm.arena_destroy(&linked_list_arena)
-
-	list1 := linked_list.build_linked_list({1, 2, 3}, arena_allocator)
-	list2 := linked_list.build_linked_list({4, 5, 6}, arena_allocator)
-	list3 := linked_list.build_linked_list({9}, arena_allocator)
-	list4 := linked_list.build_linked_list({9}, arena_allocator)
+	defer free_all(context.temp_allocator)
+	list1 := linked_list.build_linked_list({1, 2, 3}, context.temp_allocator)
+	list2 := linked_list.build_linked_list({4, 5, 6}, context.temp_allocator)
+	list3 := linked_list.build_linked_list({9}, context.temp_allocator)
+	list4 := linked_list.build_linked_list({9}, context.temp_allocator)
 
 	matches := 0
 	values := [dynamic; 3]int{5, 7, 9}
-	head := linked_list.add_two_numbers(list1[0], list2[0], arena_allocator)
+	head := linked_list.add_two_numbers(list1[0], list2[0], context.temp_allocator)
 	for head != nil {
 		if head.val == values[matches] {
 			matches += 1
@@ -279,7 +271,7 @@ test_add_two_numbers :: proc(t: ^testing.T) {
 	clear(&values)
 	matches = 0
 	values = {8, 1}
-	head = linked_list.add_two_numbers(list3[0], list4[0], arena_allocator)
+	head = linked_list.add_two_numbers(list3[0], list4[0], context.temp_allocator)
 	for head != nil {
 		if head.val == values[matches] {
 			matches += 1
@@ -301,12 +293,9 @@ test_find_the_duplicate_number :: proc(t: ^testing.T) {
 test_copy_linked_list_with_random_pointer :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
-	linked_list_arena: vm.Arena
-	arena_allocator := vm.arena_allocator(&linked_list_arena)
-	defer vm.arena_destroy(&linked_list_arena)
-
-	list1 := linked_list.build_linked_list({3, 7, 4, 5}, arena_allocator)
-	list2 := linked_list.build_linked_list({1, 2, 3}, arena_allocator)
+	defer free_all(context.temp_allocator)
+	list1 := linked_list.build_linked_list({3, 7, 4, 5}, context.temp_allocator)
+	list2 := linked_list.build_linked_list({1, 2, 3}, context.temp_allocator)
 
 	list1[1].random = list1[3]
 	list1[2].random = list1[0]
@@ -316,7 +305,7 @@ test_copy_linked_list_with_random_pointer :: proc(t: ^testing.T) {
 	list2[2].random = list2[2]
 
 	equal_vals, equal_randoms, length := 0, 0, 0
-	head := linked_list.copy_linked_list_with_random_pointer(list1[0], arena_allocator)
+	head := linked_list.copy_linked_list_with_random_pointer(list1[0], context.temp_allocator)
 	for head != nil {
 		if head.val == list1[length].val {
 			equal_vals += 1
@@ -338,7 +327,7 @@ test_copy_linked_list_with_random_pointer :: proc(t: ^testing.T) {
 	testing.expect_value(t, length, len(list1))
 
 	equal_vals, equal_randoms, length = 0, 0, 0
-	head = linked_list.copy_linked_list_with_random_pointer(list2[0], arena_allocator)
+	head = linked_list.copy_linked_list_with_random_pointer(list2[0], context.temp_allocator)
 	for head != nil {
 		if head.val == list2[length].val {
 			equal_vals += 1
@@ -364,18 +353,16 @@ test_copy_linked_list_with_random_pointer :: proc(t: ^testing.T) {
 test_lru_cache :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
-	linked_list_arena: vm.Arena
-	arena_allocator := vm.arena_allocator(&linked_list_arena)
-	defer vm.arena_destroy(&linked_list_arena)
-
+	defer free_all(context.temp_allocator)
 	lru_cache: linked_list.LRU_Cache
-	linked_list.lru_cache_init(&lru_cache, 2, arena_allocator)
-	linked_list.lru_cache_put(&lru_cache, 1, 10, arena_allocator)
+	linked_list.lru_cache_init(&lru_cache, 2, context.temp_allocator)
+	linked_list.lru_cache_put(&lru_cache, 1, 10, context.temp_allocator)
 
 	testing.expect_value(t, linked_list.lru_cache_get(&lru_cache, 1), 10)
 
-	linked_list.lru_cache_put(&lru_cache, 2, 20, arena_allocator)
-	linked_list.lru_cache_put(&lru_cache, 3, 30, arena_allocator)
+	linked_list.lru_cache_put(&lru_cache, 2, 20, context.temp_allocator)
+	linked_list.lru_cache_put(&lru_cache, 3, 30, context.temp_allocator)
+
 
 	testing.expect_value(t, linked_list.lru_cache_get(&lru_cache, 2), 20)
 	testing.expect_value(t, linked_list.lru_cache_get(&lru_cache, 1), -1)
@@ -385,14 +372,11 @@ test_lru_cache :: proc(t: ^testing.T) {
 test_merge_k_sorted_linked_lists :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
-	linked_list_arena: vm.Arena
-	arena_allocator := vm.arena_allocator(&linked_list_arena)
-	defer vm.arena_destroy(&linked_list_arena)
-
+	defer free_all(context.temp_allocator)
 	list1, list2, list3 :=
-		linked_list.build_linked_list({1, 2, 4}, arena_allocator),
-		linked_list.build_linked_list({1, 3, 5}, arena_allocator),
-		linked_list.build_linked_list({3, 6}, arena_allocator)
+		linked_list.build_linked_list({1, 2, 4}, context.temp_allocator),
+		linked_list.build_linked_list({1, 3, 5}, context.temp_allocator),
+		linked_list.build_linked_list({3, 6}, context.temp_allocator)
 
 	matches, length := 0, 0
 	values := [?]int{1, 1, 2, 3, 3, 4, 5, 6}
@@ -422,12 +406,9 @@ test_merge_k_sorted_linked_lists :: proc(t: ^testing.T) {
 test_reverse_nodes_in_k_group :: proc(t: ^testing.T) {
 	testing.set_fail_timeout(t, 5 * time.Second)
 
-	linked_list_arena: vm.Arena
-	arena_allocator := vm.arena_allocator(&linked_list_arena)
-	defer vm.arena_destroy(&linked_list_arena)
-
-	list1 := linked_list.build_linked_list({1, 2, 3, 4, 5, 6}, arena_allocator)
-	list2 := linked_list.build_linked_list({1, 2, 3, 4, 5}, arena_allocator)
+	defer free_all(context.temp_allocator)
+	list1 := linked_list.build_linked_list({1, 2, 3, 4, 5, 6}, context.temp_allocator)
+	list2 := linked_list.build_linked_list({1, 2, 3, 4, 5}, context.temp_allocator)
 
 	matches, length := 0, 0
 	values := [dynamic; 6]int{3, 2, 1, 6, 5, 4}
