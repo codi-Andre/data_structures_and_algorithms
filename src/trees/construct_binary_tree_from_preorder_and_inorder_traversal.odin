@@ -1,45 +1,34 @@
 package trees
 
-// Time complexity: O(n) | Space complexity: O(1)
+// Time complexity: O(n) | Space complexity: O(n)
 
 build_tree :: proc(
 	preorder, inorder: []int,
 	allocator := context.allocator,
 	loc := #caller_location,
 ) -> ^Tree_Node {
-	node := &Tree_Node{}
-	curr := node
-	i, j, n := 0, 0, len(preorder)
+	stack := make([dynamic]^Tree_Node, 0, len(preorder), allocator, loc)
+	root := new(Tree_Node, allocator, loc)
+	root^.val = preorder[0]
+	append(&stack, root)
 
-	for i < n && j < n {
-		curr.right = new(Tree_Node, allocator, loc)
-		curr.right^ = {
-			val   = preorder[i],
-			right = curr.right,
-		}
-		curr = curr.right
+	i, j := 1, 0
+	for i < len(preorder) {
+		curr := new(Tree_Node, allocator, loc)
+		curr^.val = preorder[i]
+		parent := stack[len(stack) - 1]
 
-		i += 1
-		for i < n && curr.val != inorder[j] {
-			curr.left = new(Tree_Node, allocator, loc)
-			curr.left^ = {
-				val   = preorder[i],
-				right = curr,
+		if parent^.val != inorder[j] {
+			parent^.left = curr
+		} else {
+			for len(stack) > 0 && stack[len(stack) - 1].val == inorder[j] {
+				parent = pop(&stack)
+				j += 1
 			}
-			curr = curr.left
-			i += 1
+			parent^.right = curr
 		}
-
-		j += 1
-		for j < n && curr.right != nil && curr.right.val == inorder[j] {
-			prev := curr.right
-			curr.right = nil
-			curr = prev
-			j += 1
-		}
+		append(&stack, curr)
+		i += 1
 	}
-	if curr != nil {
-		curr.right = nil
-	}
-	return node.right
+	return root
 }
