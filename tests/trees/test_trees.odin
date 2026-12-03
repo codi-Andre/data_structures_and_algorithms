@@ -105,3 +105,16 @@ test_diameter_of_binary_tree :: proc(t: ^testing.T) {
 	testing.expect_value(t, trees.diameter_of_binary_tree(tree1), 3)
 	testing.expect_value(t, trees.diameter_of_binary_tree(tree2), 2)
 }
+
+@(test)
+test_balanced_binary_tree :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	defer free_all(context.temp_allocator)
+	tree1 := trees.build_tree({1, 2, 3, 4}, {2, 1, 4, 3}, context.temp_allocator)
+	tree2 := trees.build_tree({1, 2, 3, 4, 5}, {2, 1, 5, 4, 3}, context.temp_allocator)
+
+	testing.expect_value(t, trees.is_balanced(tree1), true)
+	testing.expect_value(t, trees.is_balanced(tree2), false)
+	testing.expect_value(t, trees.is_balanced(nil), true)
+}
