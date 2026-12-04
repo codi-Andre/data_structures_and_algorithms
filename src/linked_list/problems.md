@@ -217,12 +217,12 @@ Return the sum of the two numbers as a linked list.
 
 Example 1:
 
+```
 1 -> 2 -> 3  
 4 -> 5 -> 6
 ___________
 5 -> 7 -> 9
 
-```
 Input: l1 = [1,2,3], l2 = [4,5,6]
 
 Output: [5,7,9]
@@ -433,11 +433,11 @@ You are only allowed to modify the nodes' `next` pointers, not the values of the
 
 Example 1:
 
+```
 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 3 -> 2 -> 1 -> 6 -> 5 -> 4
 
-```
 Input: head = [1,2,3,4,5,6], k = 3
 
 Output: [3,2,1,6,5,4]
@@ -445,11 +445,11 @@ Output: [3,2,1,6,5,4]
 
 Example 2:
 
+```
 1 -> 2 -> 3 -> 4 -> 5
 
 3 -> 2 -> 1 -> 4 -> 5
 
-```
 Input: head = [1,2,3,4,5], k = 3
 
 Output: [3,2,1,4,5]

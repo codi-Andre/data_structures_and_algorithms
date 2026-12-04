@@ -19,20 +19,4 @@ main :: proc() {
 			mem.tracking_allocator_destroy(&track)
 		}
 	}
-
-	ints := make([]int, 10)
-	val := '1' - '1'
-	integer: int
-	set: bit_set['a' ..= 'z']
-	set2: bit_set['a' ..= 'z']
-	set2 += {'a'}
-
-	a, b := 1, 2
-	a, b = b, a
-
-	fmt.println("Hello world!")
-	fmt.printfln("%v", ints)
-	fmt.printfln("%d", val)
-	fmt.println(set == set2)
-	fmt.println(a, b)
 }

@@ -59,6 +59,12 @@ The depth of a binary tree is defined as the number of nodes along the longest p
 Example 1:
 
 ```
+     1
+    / \
+   2   3
+      / 
+     4   
+
 Input: root = [1,2,3,null,null,4]
 
 Output: 3
@@ -93,6 +99,7 @@ Given the root of a binary tree `root`, return the diameter of the tree.
 
 Example 1:
 
+```
      1
       \
        2
@@ -100,7 +107,7 @@ Example 1:
      3   4
     /
    5
-```
+
 Input: root = [1,null,2,3,4,5]
 
 Output: 3
@@ -135,10 +142,11 @@ Two binary trees are considered equivalent if they share the exact same structur
 
 Example 1:
 
+```
   1      1     
  / \    / \
 2   3  2   3
-```
+
 Input: p = [1,2,3], q = [1,2,3]
 
 Output: true
@@ -146,10 +154,11 @@ Output: true
 
 Example 2:
 
+```
   4      4     
  /        \
 7          7
-```
+
 Input: p = [4,7], q = [4,null,7]
 
 Output: false
@@ -157,10 +166,11 @@ Output: false
 
 Example 3:
 
+```
   1      1     
  / \    / \
 2   3  3   2
-```
+
 Input: p = [1,2,3], q = [1,3,2]
 
 Output: false
@@ -185,12 +195,13 @@ A height-balanced binary tree is defined as a binary tree in which the left and 
 
 Example 1:
 
+```
      1
     / \
    2   3
       / 
      4   
-```
+
 Input: root = [1,2,3,null,null,4]
 
 Output: true
@@ -198,6 +209,7 @@ Output: true
 
 Example 2:
 
+```
      1
     / \
    2   3
@@ -205,7 +217,7 @@ Example 2:
      4  
     /
    5
-```
+
 Input: root = [1,2,3,null,null,4,null,5]
 
 Output: false
