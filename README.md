@@ -81,6 +81,7 @@ data_structures_and_algorithms/
 │       ├── construct_binary_tree_from_preorder_and_inorder_traversal.odin
 │       ├── diameter_of_binary_tree.odin
 │       ├── invert_binary_tree.odin
+│       ├── lowest_common_ancestor_in_binary_search_tree.odin
 │       ├── maximum_depth_of_binary_tree.odin
 │       ├── same_binary_tree.odin
 │       ├── subtree_of_another_tree.odin
