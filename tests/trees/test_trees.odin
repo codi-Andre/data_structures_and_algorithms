@@ -118,3 +118,16 @@ test_balanced_binary_tree :: proc(t: ^testing.T) {
 	testing.expect_value(t, trees.is_balanced(tree2), false)
 	testing.expect_value(t, trees.is_balanced(nil), true)
 }
+
+@(test)
+test_subtree_of_another_tree :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	defer free_all(context.temp_allocator)
+	tree1 := trees.build_tree({1, 2, 4, 5, 3}, {4, 2, 5, 1, 3}, context.temp_allocator)
+	tree2 := trees.build_tree({1, 2, 4, 6, 5, 3}, {6, 4, 2, 5, 1, 3}, context.temp_allocator)
+	subtree := trees.build_tree({2, 4, 5}, {4, 2, 5}, context.temp_allocator)
+
+	testing.expect_value(t, trees.is_subtree(tree1, subtree), true)
+	testing.expect_value(t, trees.is_subtree(tree2, subtree), false)
+}
