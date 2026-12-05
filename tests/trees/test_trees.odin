@@ -2,6 +2,7 @@ package test_trees
 
 import "../../src/trees"
 import "core:log"
+import "core:slice"
 import "core:testing"
 import "core:time"
 
@@ -155,4 +156,29 @@ test_lowest_common_ancestor_in_binary_search_tree :: proc(t: ^testing.T) {
 		trees.find_lowest_common_ancestor(tree, tree.left, tree.left.right),
 		expected_lca2,
 	)
+}
+
+@(test)
+test_binary_tree_level_order_traversal :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	defer free_all(context.temp_allocator)
+	tree1 := trees.build_tree({1, 2, 4, 5, 3, 6, 7}, {4, 2, 5, 1, 6, 3, 7}, context.temp_allocator)
+	tree2 := &trees.Tree_Node{val = 1}
+	output1 := trees.level_order_traversal(tree1, context.temp_allocator)
+	output2 := trees.level_order_traversal(tree2, context.temp_allocator)
+	output3 := trees.level_order_traversal(nil)
+
+	testing.expect_value(t, len(output1), 3)
+	testing.expect_value(t, len(output2), 1)
+	testing.expect_value(t, len(output3), 0)
+
+	testing.expect(t, slice.equal(output1[0][:], {1}), "Expect first array to have val: 1")
+	testing.expect(t, slice.equal(output1[1][:], {2, 3}), "Expect second array to have vals: 2, 3")
+	testing.expect(
+		t,
+		slice.equal(output1[2][:], {4, 5, 6, 7}),
+		"Expect third array to have vals: 4, 5, 6, 7",
+	)
+	testing.expect_value(t, output2[0][0], 1)
 }
