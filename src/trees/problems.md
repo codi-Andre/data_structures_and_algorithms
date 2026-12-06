@@ -341,7 +341,12 @@ Given a binary tree `root`, return the level order traversal of it as a nested l
 Example 1:
 
 ```
-
+     1     
+    / \    
+   /   \   
+  2     3  
+ / \   / \ 
+4   5 6   7
 
 Input: root = [1,2,3,4,5,6,7]
 
@@ -355,7 +360,6 @@ Input: root = [1]
 
 Output: [[1]]
 ```
-
 
 Example 3:
 
