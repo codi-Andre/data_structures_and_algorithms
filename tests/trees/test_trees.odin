@@ -182,3 +182,31 @@ test_binary_tree_level_order_traversal :: proc(t: ^testing.T) {
 	)
 	testing.expect_value(t, output2[0][0], 1)
 }
+
+@(test)
+test_binary_tree_right_side_view :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	defer free_all(context.temp_allocator)
+	tree1 := trees.build_tree({1, 2, 4, 3, 5}, {2, 4, 1, 3, 5}, context.temp_allocator)
+	tree2 := trees.build_tree({1, 2, 4, 5, 3}, {5, 4, 2, 1, 3}, context.temp_allocator)
+	tree3 := trees.build_tree({1, 2}, {1, 2}, context.temp_allocator)
+
+	right_view1 := trees.right_side_view(tree1, context.temp_allocator)
+	right_view2 := trees.right_side_view(tree2, context.temp_allocator)
+	right_view3 := trees.right_side_view(tree3, context.temp_allocator)
+	right_view4 := trees.right_side_view(nil)
+
+	testing.expect(
+		t,
+		slice.equal(right_view1[:], {1, 3, 5}),
+		"Expect right side view to be: 1, 3, 5.",
+	)
+	testing.expect(
+		t,
+		slice.equal(right_view2[:], {1, 3, 4, 5}),
+		"Expect right side view to be: 1, 3, 4, 5.",
+	)
+	testing.expect(t, slice.equal(right_view3[:], {1, 2}), "Expect right side view to be: 1, 2.")
+	testing.expect(t, slice.equal(right_view4[:], {}), "Expect right side view to be empty.")
+}

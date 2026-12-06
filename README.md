@@ -79,6 +79,7 @@ data_structures_and_algorithms/
 │   └── trees/
 │       ├── balanced_binary_tree.odin
 │       ├── binary_tree_level_order_traversal.odin
+│       ├── binary_tree_right_side_view.odin
 │       ├── construct_binary_tree_from_preorder_and_inorder_traversal.odin
 │       ├── diameter_of_binary_tree.odin
 │       ├── invert_binary_tree.odin
