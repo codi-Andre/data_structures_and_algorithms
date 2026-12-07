@@ -81,6 +81,7 @@ data_structures_and_algorithms/
 │       ├── binary_tree_level_order_traversal.odin
 │       ├── binary_tree_right_side_view.odin
 │       ├── construct_binary_tree_from_preorder_and_inorder_traversal.odin
+│       ├── count_good_nodes_in_binary_tree.odin
 │       ├── diameter_of_binary_tree.odin
 │       ├── invert_binary_tree.odin
 │       ├── lowest_common_ancestor_in_binary_search_tree.odin

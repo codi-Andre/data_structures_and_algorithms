@@ -292,7 +292,7 @@ Recommended Time & Space Complexity:
 You should aim for a solution as good or better than `O(m * n)` time and `O(m + n)` space, where `n` and `m` are the number of nodes in `root` and `subRoot`, respectively.
 
 
-## Lowest Common Ancestor in Binary Search Tree (Medium)
+## Lowest Common Ancestor in Binary Search Tree (medium)
 
 Given a binary search tree (BST) where all node values are unique, and two nodes from the tree `p` and `q`, return the lowest common ancestor (LCA) of the two nodes.
 
@@ -380,7 +380,7 @@ You should aim for a solution with `O(n)` time and `O(n)` space, where `n` is th
 
 
 
-## Binary Tree Right Side View
+## Binary Tree Right Side View (medium)
 
 You are given the `root` of a binary tree. Return only the values of the nodes that are visible from the right side of the tree, ordered from top to bottom.
 
@@ -433,6 +433,51 @@ Output: []
 Constraints:
 
 - `0 <= number of nodes in the tree <= 100`
+- `-100 <= Node.val <= 100`
+
+Recommended Time & Space Complexity:
+
+You should aim for a solution with `O(n)` time and `O(n)` space, where `n` is the number of nodes in the given tree.
+
+
+
+## Count Good Nodes in Binary Tree (medium)
+
+Within a binary tree, a node `x` is considered good if the path from the root of the tree to the node `x` contains no nodes with a value greater than the value of node `x`.
+
+Given the root of a binary tree `root`, return the number of **good** nodes within the tree.
+
+Example 1:
+
+```
+     2    
+    / \  
+   1   1  
+  /   / \ 
+ 3   1   5
+
+Input: root = [2,1,1,3,null,1,5]
+
+Output: 3
+```
+
+Example 2:
+
+```
+     1    
+    / \  
+   2  -1  
+  / \    
+ 3   4  
+
+Input: root = [1,2,-1,3,4]
+
+Output: 4
+```
+
+Constraints:
+
+- `1 <= number of nodes in the tree <= 100,000`
 - `-100 <= Node.val <= 100`
 
 Recommended Time & Space Complexity:

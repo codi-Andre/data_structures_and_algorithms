@@ -210,3 +210,15 @@ test_binary_tree_right_side_view :: proc(t: ^testing.T) {
 	testing.expect(t, slice.equal(right_view3[:], {1, 2}), "Expect right side view to be: 1, 2.")
 	testing.expect(t, slice.equal(right_view4[:], {}), "Expect right side view to be empty.")
 }
+
+@(test)
+test_count_good_nodes_in_binary_tree :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	defer free_all(context.temp_allocator)
+	tree1 := trees.build_tree({2, 1, 3, 1, 1, 5}, {3, 1, 2, 1, 1, 5}, context.temp_allocator)
+	tree2 := trees.build_tree({1, 2, 3, 4, -1}, {3, 2, 4, 1, -1}, context.temp_allocator)
+
+	testing.expect_value(t, trees.count_good_nodes(tree1), 3)
+	testing.expect_value(t, trees.count_good_nodes(tree2), 4)
+}
