@@ -222,3 +222,15 @@ test_count_good_nodes_in_binary_tree :: proc(t: ^testing.T) {
 	testing.expect_value(t, trees.count_good_nodes(tree1), 3)
 	testing.expect_value(t, trees.count_good_nodes(tree2), 4)
 }
+
+@(test)
+test_valid_binary_search_tree :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	defer free_all(context.temp_allocator)
+	tree1 := trees.build_tree({2, 1, 3}, {1, 2, 3}, context.temp_allocator)
+	tree2 := trees.build_tree({1, 2, 3}, {2, 1, 3}, context.temp_allocator)
+
+	testing.expect_value(t, trees.is_valid_binary_search_tree(tree1), true)
+	testing.expect_value(t, trees.is_valid_binary_search_tree(tree2), false)
+}

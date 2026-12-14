@@ -88,6 +88,7 @@ data_structures_and_algorithms/
 │       ├── maximum_depth_of_binary_tree.odin
 │       ├── same_binary_tree.odin
 │       ├── subtree_of_another_tree.odin
+│       ├── valid_binary_search_tree.odin
 │       └── problems.md
 │   
 ├── tests/
@@ -103,7 +104,7 @@ data_structures_and_algorithms/
 └── README.md
 ```
 
-They can be tested by running the command `odin test . --all-packages` in the tests folder.
+They can be tested by running the command `odin test tests/ --all-packages`.
 
 The problems and files have the same name, but procedures do not, ex.: `1. contains duplicate == contains_duplicate.odin`, but the procedure inside `contains_duplicate.odin` is called `has_duplicate`.
 
