@@ -84,6 +84,7 @@ data_structures_and_algorithms/
 │       ├── count_good_nodes_in_binary_tree.odin
 │       ├── diameter_of_binary_tree.odin
 │       ├── invert_binary_tree.odin
+│       ├── kth_smallest_integer_in_bst.odin
 │       ├── lowest_common_ancestor_in_binary_search_tree.odin
 │       ├── maximum_depth_of_binary_tree.odin
 │       ├── same_binary_tree.odin

@@ -234,3 +234,15 @@ test_valid_binary_search_tree :: proc(t: ^testing.T) {
 	testing.expect_value(t, trees.is_valid_binary_search_tree(tree1), true)
 	testing.expect_value(t, trees.is_valid_binary_search_tree(tree2), false)
 }
+
+@(test)
+test_kth_smallest_integer_in_bst :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	defer free_all(context.temp_allocator)
+	tree1 := trees.build_tree({2, 1, 3}, {1, 2, 3}, context.temp_allocator)
+	tree2 := trees.build_tree({4, 3, 2, 5}, {2, 3, 4, 5}, context.temp_allocator)
+
+	testing.expect_value(t, trees.kth_smallest_integer_in_bst(tree1, 1), 1)
+	testing.expect_value(t, trees.kth_smallest_integer_in_bst(tree2, 4), 5)
+}
