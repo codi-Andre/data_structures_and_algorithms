@@ -246,3 +246,20 @@ test_kth_smallest_integer_in_bst :: proc(t: ^testing.T) {
 	testing.expect_value(t, trees.kth_smallest_integer_in_bst(tree1, 1), 1)
 	testing.expect_value(t, trees.kth_smallest_integer_in_bst(tree2, 4), 5)
 }
+
+@(test)
+test_binary_tree_maximum_path_sum :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	defer free_all(context.temp_allocator)
+	tree1 := trees.build_tree({1, 2, 3}, {2, 1, 3}, context.temp_allocator)
+	tree2 := trees.build_tree(
+		{-15, 10, 20, 15, -5, 5},
+		{10, -15, -5, 15, 20, 5},
+		context.temp_allocator,
+	)
+
+	testing.expect_value(t, trees.binary_tree_maximum_path_sum(tree1), 6)
+	testing.expect_value(t, trees.binary_tree_maximum_path_sum(tree2), 40)
+	testing.expect_value(t, trees.binary_tree_maximum_path_sum(&trees.Tree_Node{val = 20}), 20)
+}
