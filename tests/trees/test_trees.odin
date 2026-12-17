@@ -263,3 +263,31 @@ test_binary_tree_maximum_path_sum :: proc(t: ^testing.T) {
 	testing.expect_value(t, trees.binary_tree_maximum_path_sum(tree2), 40)
 	testing.expect_value(t, trees.binary_tree_maximum_path_sum(&trees.Tree_Node{val = 20}), 20)
 }
+
+@(test)
+test_serialize_and_deserialize_binary_tree :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	defer free_all(context.temp_allocator)
+	tree1 := trees.build_tree({1, 2, 3, 4, 5}, {2, 1, 4, 3, 5}, context.temp_allocator)
+
+	serialized_tree1 := trees.serialize_and_deserialize_binary_tree(tree1, context.temp_allocator)
+	deserialize_tree1 := trees.serialize_and_deserialize_binary_tree(
+		serialized_tree1,
+		context.temp_allocator,
+	)
+
+	testing.expect_value(t, serialized_tree1, "1,2,3,N,N,4,5,N,N,N,N")
+	testing.expect_value(
+		t,
+		trees.serialize_and_deserialize_binary_tree(nil, context.temp_allocator),
+		"N",
+	)
+
+	testing.expect(
+		t,
+		trees.is_same_tree(tree1, deserialize_tree1),
+		"Expect deserialize tree to have the same values as the original tree.",
+	)
+	testing.expect_value(t, trees.serialize_and_deserialize_binary_tree("N"), nil)
+}

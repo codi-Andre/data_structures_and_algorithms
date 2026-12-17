@@ -89,6 +89,7 @@ data_structures_and_algorithms/
 │       ├── lowest_common_ancestor_in_binary_search_tree.odin
 │       ├── maximum_depth_of_binary_tree.odin
 │       ├── same_binary_tree.odin
+│       ├── serialize_and_deserialize_binary_tree.odin
 │       ├── subtree_of_another_tree.odin
 │       ├── valid_binary_search_tree.odin
 │       └── problems.md
