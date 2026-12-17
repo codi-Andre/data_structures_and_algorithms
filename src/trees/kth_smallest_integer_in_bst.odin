@@ -1,5 +1,7 @@
 package trees
 
+// Time complexity: O(n) | Space complexity: O(1)
+
 kth_smallest_integer_in_bst :: proc(root: ^Tree_Node, k: int) -> int {
 	curr, k := root, k
 
