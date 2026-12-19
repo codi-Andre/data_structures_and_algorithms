@@ -96,6 +96,7 @@ data_structures_and_algorithms/
 │   │
 │   └── heap_or_priority_queue/
 │       ├── kth_largest_element_in_a_stream.odin
+│       ├── last_stone_weight.odin
 │       └── problems.md
 │   
 ├── tests/

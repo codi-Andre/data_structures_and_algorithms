@@ -18,3 +18,12 @@ test_kth_largest_element_in_a_stream :: proc(t: ^testing.T) {
 	testing.expect_value(t, heap_or_priority_queue.add(&kl, 7), 5)
 	testing.expect_value(t, heap_or_priority_queue.add(&kl, 8), 6)
 }
+
+@(test)
+test_last_stone_weight :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	testing.expect_value(t, heap_or_priority_queue.last_stone_weight({2, 3, 6, 2, 4}), 1)
+	testing.expect_value(t, heap_or_priority_queue.last_stone_weight({1, 2}), 1)
+	testing.expect_value(t, heap_or_priority_queue.last_stone_weight({1, 3}), 2)
+}
