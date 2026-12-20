@@ -1,6 +1,7 @@
 package test_heap_or_priority_queue
 
 import "../../src/heap_or_priority_queue"
+import "core:slice"
 import "core:testing"
 import "core:time"
 
@@ -26,4 +27,32 @@ test_last_stone_weight :: proc(t: ^testing.T) {
 	testing.expect_value(t, heap_or_priority_queue.last_stone_weight({2, 3, 6, 2, 4}), 1)
 	testing.expect_value(t, heap_or_priority_queue.last_stone_weight({1, 2}), 1)
 	testing.expect_value(t, heap_or_priority_queue.last_stone_weight({1, 3}), 2)
+}
+
+@(test)
+test_k_closest_points_to_origin :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	output1 := heap_or_priority_queue.k_closest_points_to_origin({{0, 2}, {2, 2}}, 1)
+	output2 := heap_or_priority_queue.k_closest_points_to_origin({{0, 2}, {2, 0}, {2, 2}}, 2)
+	output3 := heap_or_priority_queue.k_closest_points_to_origin({{1, 3}, {-2, 2}}, 1)
+	defer {
+		delete(output1)
+		delete(output2)
+		delete(output3)
+	}
+
+	testing.expect(t, slice.contains(output1[:], [2]int{0, 2}), "Expect output1 to contain {0,2}")
+	testing.expect_value(t, len(output1), 1)
+
+	testing.expect(t, slice.contains(output2[:], [2]int{0, 2}), "Expect output2 to contain {0,2}")
+	testing.expect(t, slice.contains(output2[:], [2]int{2, 0}), "Expect output2 to contain {2,0}")
+	testing.expect_value(t, len(output2), 2)
+
+	testing.expect(
+		t,
+		slice.contains(output3[:], [2]int{-2, 2}),
+		"Expect output3 to contain {-2,2}",
+	)
+	testing.expect_value(t, len(output3), 1)
 }

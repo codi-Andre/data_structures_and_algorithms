@@ -95,6 +95,7 @@ data_structures_and_algorithms/
 │   │   └── problems.md
 │   │
 │   └── heap_or_priority_queue/
+│       ├── k_closest_points_to_origin.odin
 │       ├── kth_largest_element_in_a_stream.odin
 │       ├── last_stone_weight.odin
 │       └── problems.md
