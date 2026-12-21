@@ -56,3 +56,19 @@ test_k_closest_points_to_origin :: proc(t: ^testing.T) {
 	)
 	testing.expect_value(t, len(output3), 1)
 }
+
+@(test)
+test_kth_largest_element_in_an_array :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	testing.expect_value(
+		t,
+		heap_or_priority_queue.find_kth_largest_element_in_an_array({2, 3, 1, 5, 4}, 2),
+		4,
+	)
+	testing.expect_value(
+		t,
+		heap_or_priority_queue.find_kth_largest_element_in_an_array({2, 3, 1, 1, 5, 5, 4}, 3),
+		4,
+	)
+}
