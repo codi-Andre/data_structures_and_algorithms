@@ -72,3 +72,11 @@ test_kth_largest_element_in_an_array :: proc(t: ^testing.T) {
 		4,
 	)
 }
+
+@(test)
+test_task_scheduler :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	testing.expect_value(t, heap_or_priority_queue.least_interval({"X", "X", "Y", "Y"}, 2), 5)
+	testing.expect_value(t, heap_or_priority_queue.least_interval({"A", "A", "A", "B", "C"}, 3), 9)
+}
