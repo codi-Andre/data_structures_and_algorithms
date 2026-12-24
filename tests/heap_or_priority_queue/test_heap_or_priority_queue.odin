@@ -80,3 +80,36 @@ test_task_scheduler :: proc(t: ^testing.T) {
 	testing.expect_value(t, heap_or_priority_queue.least_interval({"X", "X", "Y", "Y"}, 2), 5)
 	testing.expect_value(t, heap_or_priority_queue.least_interval({"A", "A", "A", "B", "C"}, 3), 9)
 }
+
+
+@(test)
+test_design_twitter :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	twitter: heap_or_priority_queue.Twitter
+	heap_or_priority_queue.init_twitter(&twitter)
+	defer heap_or_priority_queue.destroy_twitter(&twitter)
+
+	heap_or_priority_queue.post_tweet(&twitter, 1, 10)
+	heap_or_priority_queue.post_tweet(&twitter, 2, 20)
+	feed1 := heap_or_priority_queue.get_news_feed(&twitter, 1)
+	feed2 := heap_or_priority_queue.get_news_feed(&twitter, 2)
+
+	testing.expect(t, slice.equal(feed1[:], {10}), "Expect feed1 to contain tweet with id 10")
+	testing.expect(t, slice.equal(feed2[:], {20}), "Expect feed2 to contain tweet with id 20")
+
+	heap_or_priority_queue.follow(&twitter, 1, 2)
+	feed1 = heap_or_priority_queue.get_news_feed(&twitter, 1)
+	feed2 = heap_or_priority_queue.get_news_feed(&twitter, 2)
+
+	testing.expect(t, slice.contains(feed1[:], 10), "Expect feed1 to contain tweet with id 10")
+	testing.expect(t, slice.contains(feed1[:], 20), "Expect feed1 to contain tweet with id 20")
+	testing.expect_value(t, len(feed1), 2)
+	testing.expect(t, slice.equal(feed2[:], {20}), "Expect feed2 to contain tweet with id 20")
+	testing.expect_value(t, len(feed2), 1)
+
+	heap_or_priority_queue.unfollow(&twitter, 1, 2)
+	feed1 = heap_or_priority_queue.get_news_feed(&twitter, 1)
+	testing.expect(t, slice.equal(feed1[:], {10}), "Expect feed1 to contain tweet with id 10")
+	testing.expect_value(t, len(feed1), 1)
+}
