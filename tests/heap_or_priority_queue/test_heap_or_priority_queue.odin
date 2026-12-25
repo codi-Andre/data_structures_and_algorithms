@@ -113,3 +113,19 @@ test_design_twitter :: proc(t: ^testing.T) {
 	testing.expect(t, slice.equal(feed1[:], {10}), "Expect feed1 to contain tweet with id 10")
 	testing.expect_value(t, len(feed1), 1)
 }
+
+@(test)
+test_find_median_from_data_stream :: proc(t: ^testing.T) {
+	testing.set_fail_timeout(t, 5 * time.Second)
+
+	mf: heap_or_priority_queue.Median_Finder
+	heap_or_priority_queue.init_median_finder(&mf)
+	defer heap_or_priority_queue.destroy_median_finder(&mf)
+
+	heap_or_priority_queue.add_num(&mf, 1)
+	testing.expect_value(t, heap_or_priority_queue.find_median(&mf), 1.0)
+	heap_or_priority_queue.add_num(&mf, 3)
+	testing.expect_value(t, heap_or_priority_queue.find_median(&mf), 2.0)
+	heap_or_priority_queue.add_num(&mf, 2)
+	testing.expect_value(t, heap_or_priority_queue.find_median(&mf), 2.0)
+}

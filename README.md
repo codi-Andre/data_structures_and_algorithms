@@ -96,6 +96,7 @@ data_structures_and_algorithms/
 │   │
 │   └── heap_or_priority_queue/
 │       ├── design_twitter.odin
+│       ├── find_median_from_data_stream.odin
 │       ├── k_closest_points_to_origin.odin
 │       ├── kth_largest_element_in_an_array.odin
 │       ├── kth_largest_element_in_a_stream.odin
