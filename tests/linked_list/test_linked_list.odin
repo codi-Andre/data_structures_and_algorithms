@@ -409,6 +409,7 @@ test_reverse_nodes_in_k_group :: proc(t: ^testing.T) {
 	defer free_all(context.temp_allocator)
 	list1 := linked_list.build_linked_list({1, 2, 3, 4, 5, 6}, context.temp_allocator)
 	list2 := linked_list.build_linked_list({1, 2, 3, 4, 5}, context.temp_allocator)
+	list3 := linked_list.build_linked_list({1, 2, 3}, context.temp_allocator)
 
 	matches, length := 0, 0
 	values := [dynamic; 6]int{3, 2, 1, 6, 5, 4}
@@ -425,6 +426,18 @@ test_reverse_nodes_in_k_group :: proc(t: ^testing.T) {
 	matches, length = 0, 0
 	values = {3, 2, 1, 4, 5}
 	head = linked_list.reverse_nodes_in_k_group(list2[0], 3)
+	for head != nil {
+		if head.val == values[length] do matches += 1
+		length += 1
+		head = head.next
+	}
+	testing.expect_value(t, matches, len(values))
+	testing.expect_value(t, length, len(values))
+
+	clear(&values)
+	matches, length = 0, 0
+	values = {1, 2, 3}
+	head = linked_list.reverse_nodes_in_k_group(list3[0], 0)
 	for head != nil {
 		if head.val == values[length] do matches += 1
 		length += 1

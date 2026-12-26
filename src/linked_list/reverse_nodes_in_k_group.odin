@@ -16,7 +16,8 @@ reverse_nodes_in_k_group :: proc(head: ^List_Node, k: int) -> ^List_Node {
 		return curr
 	}
 
-	for true {
+	// If k == 0, get_kth(prev_group, k) will return a reference to dummy instead of head
+	for true && k > 0 {
 		kth := get_kth(prev_group, k)
 		if kth == nil do break
 
@@ -28,7 +29,6 @@ reverse_nodes_in_k_group :: proc(head: ^List_Node, k: int) -> ^List_Node {
 			prev = curr
 			curr = temp
 		}
-
 		temp := prev_group.next
 		prev_group.next = kth
 		prev_group = temp
